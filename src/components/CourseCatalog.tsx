@@ -5,7 +5,7 @@ import { publishedCourses, type BfeCourse } from "@/data/courses";
 interface Props { en: boolean; slug?: string; }
 
 const local = (es: string, en: string, english: boolean) => english ? en : es;
-const courseImages: Record<string, string> = {"ingles-tecnico-petroleo": "/oil-gas.jpg"};
+const courseImages: Record<string, string> = {"ingles-tecnico-petroleo": "/technical-english.jpg"};
 const coursePath = (course: BfeCourse, en: boolean) => (en ? "/en/courses/" : "/cursos/") + course.slug;
 const emailLink = (subject: string) => "mailto:info@bf-education.com?subject=" + encodeURIComponent(subject);
 
