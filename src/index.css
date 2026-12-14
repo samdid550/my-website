@@ -20,13 +20,13 @@
     --primary: 222 60% 20%;
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 175 70% 40%;
+    --secondary: 24 90% 40%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 210 30% 94%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 175 70% 40%;
+    --accent: 24 90% 40%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -34,18 +34,18 @@
 
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 175 70% 40%;
+    --ring: 24 90% 40%;
 
     --radius: 0.75rem;
 
     /* Custom tokens */
     --gradient-primary: linear-gradient(135deg, hsl(222 60% 20%) 0%, hsl(222 60% 35%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(175 70% 40%) 0%, hsl(190 80% 45%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(24 90% 40%) 0%, hsl(32 95% 48%) 100%);
     --gradient-hero: linear-gradient(180deg, hsl(210 40% 98%) 0%, hsl(210 50% 95%) 100%);
     --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 30% 98%) 100%);
     
     --shadow-soft: 0 4px 20px -4px hsl(222 60% 20% / 0.1);
-    --shadow-glow: 0 0 40px hsl(175 70% 40% / 0.2);
+    --shadow-glow: 0 0 40px hsl(24 90% 40% / 0.2);
     --shadow-card: 0 8px 32px -8px hsl(222 60% 20% / 0.12);
     --shadow-elevated: 0 20px 60px -20px hsl(222 60% 20% / 0.2);
 
@@ -72,13 +72,13 @@
     --primary: 210 40% 98%;
     --primary-foreground: 222 47% 11%;
 
-    --secondary: 175 70% 40%;
+    --secondary: 24 90% 40%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 217 33% 17%;
     --muted-foreground: 215 20% 65%;
 
-    --accent: 175 70% 40%;
+    --accent: 24 90% 40%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 63% 31%;
@@ -86,7 +86,7 @@
 
     --border: 217 33% 17%;
     --input: 217 33% 17%;
-    --ring: 175 70% 40%;
+    --ring: 24 90% 40%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
