@@ -31,7 +31,6 @@ export interface BfeCourse {
 export const publishedCourses: BfeCourse[] = [
   {
     "slug": "ingles-tecnico-petroleo",
-    "externalUrl": "https://bfeoil.carrd.co/",
     "category": "oil-gas",
     "title": {
       "es": "Inglés Técnico para Profesionales del Petróleo",
