@@ -1,11 +1,11 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, CalendarDays, Clock3, Mail, MonitorPlay, ArrowRight, UserRound } from "lucide-react";
+import { BookOpen, CalendarDays, Clock3, Mail, MonitorPlay, UserRound } from "lucide-react";
 import { publishedCourses, type BfeCourse } from "@/data/courses";
 
 interface Props { en: boolean; slug?: string; }
 
 const local = (es: string, en: string, english: boolean) => english ? en : es;
-const courseImages: Record<string, string> = {"ingles-tecnico-petroleo": "/technical-english.jpg"};
 const coursePath = (course: BfeCourse, en: boolean) => (en ? "/en/courses/" : "/cursos/") + course.slug;
 const emailLink = (subject: string) => "mailto:info@bf-education.com?subject=" + encodeURIComponent(subject);
 
@@ -35,15 +35,255 @@ function CourseDetails({ course, en }: { course: BfeCourse; en: boolean }) {
   </article>;
 }
 
+
+const groups = [
+  {
+    "label": [
+      "Destacados",
+      "Featured"
+    ],
+    "items": [
+      [
+        "Inglés técnico para profesionales del petróleo",
+        "Technical English for Oil and Gas Professionals",
+        "Vocabulario de campo • Reportes operativos • Comunicación con equipos internacionales",
+        "Field terminology • Operations reports • Communicating with international teams"
+      ],
+      [
+        "IA y machine learning en ingeniería de petróleo y gas",
+        "AI and Machine Learning for Oil and Gas Engineering",
+        "60 horas en 10 módulos, sin programación previa • Preparación de datos de pozos • Pronósticos de producción y evaluación de modelos",
+        "60 hours across 10 modules, no coding experience required • Preparing well data • Production forecasts and model evaluation"
+      ]
+    ]
+  },
+  {
+    "label": [
+      "Diseño y construcción de pozos",
+      "Well design and construction"
+    ],
+    "items": [
+      [
+        "Fluidos de perforación · Nivel básico",
+        "Drilling Fluids · Entry Level",
+        "Funciones y aditivos • Propiedades de lodos base agua (WBM) • Circulación y equipos de control de sólidos",
+        "Functions and additives • Water-based mud (WBM) properties • Circulation and solids control equipment"
+      ],
+      [
+        "Perforación y terminación de pozos",
+        "Well Drilling and Completion",
+        "Etapas de perforación • Revestimiento y cementación • Opciones de terminación",
+        "Drilling phases • Casing and cementing • Completion options"
+      ],
+      [
+        "Reparación mayor y menor de pozos",
+        "Major and Minor Well Interventions",
+        "Diagnóstico de fallas • Selección de la intervención • Evaluación del retorno a producción",
+        "Failure diagnosis • Intervention selection • Return-to-production assessment"
+      ],
+      [
+        "Diseño de pozos (VCDSE)",
+        "Well Design (VCDSE)",
+        "Objetivos del pozo • Comparación de alternativas • Seguimiento del diseño durante la ejecución",
+        "Well objectives • Design alternatives • Tracking design performance during execution"
+      ],
+      [
+        "Estimulación de pozos",
+        "Well Stimulation",
+        "Daño de formación • Acidificación y fracturamiento • Cambios en la productividad",
+        "Formation damage • Acidizing and fracturing • Productivity changes"
+      ],
+      [
+        "Perforación horizontal",
+        "Horizontal Drilling",
+        "Perfil direccional • Aterrizaje del pozo • Control de la trayectoria lateral",
+        "Directional profile • Well landing • Lateral trajectory control"
+      ]
+    ]
+  },
+  {
+    "label": [
+      "Modelo estático",
+      "Static reservoir modelling"
+    ],
+    "items": [
+      [
+        "Análisis e interpretación sísmica 3D",
+        "3D Seismic Analysis and Interpretation",
+        "Lectura de volúmenes sísmicos • Horizontes y fallas • Mapas estructurales",
+        "Reading seismic volumes • Horizons and faults • Structural maps"
+      ],
+      [
+        "Registros geofísicos e interpretación del modelo petrofísico",
+        "Well Log Interpretation and Petrophysical Modelling",
+        "Curvas de registros • Cálculo de porosidad • Estimación de saturación de agua",
+        "Log curves • Porosity calculations • Water saturation estimates"
+      ],
+      [
+        "Geología de superficie y de subsuelo",
+        "Surface and Subsurface Geology",
+        "Afloramientos • Correlación estratigráfica • Secciones geológicas",
+        "Outcrops • Stratigraphic correlation • Geological cross sections"
+      ],
+      [
+        "Análisis de núcleos y muestras de pared",
+        "Core and Sidewall Sample Analysis",
+        "Tipos de muestras • Porosidad y permeabilidad • Comparación con registros",
+        "Sample types • Porosity and permeability • Comparison with well logs"
+      ],
+      [
+        "Análisis del modelo estático integrado",
+        "Integrated Static Model Analysis",
+        "Integración de sísmica y pozos • Distribución de facies • Incertidumbre volumétrica",
+        "Seismic and well data integration • Facies distribution • Volumetric uncertainty"
+      ]
+    ]
+  },
+  {
+    "label": [
+      "Modelo dinámico",
+      "Dynamic reservoir modelling"
+    ],
+    "items": [
+      [
+        "Análisis nodal",
+        "Nodal Analysis",
+        "Afluencia del yacimiento • Pérdidas de presión en tubería • Punto de operación",
+        "Reservoir inflow • Tubing pressure losses • Operating point"
+      ],
+      [
+        "Análisis de pruebas de presión",
+        "Pressure Test Analysis",
+        "Pruebas de restauración • Derivada de presión • Permeabilidad y factor de daño",
+        "Buildup tests • Pressure derivative • Permeability and skin factor"
+      ],
+      [
+        "Análisis PVT",
+        "PVT Analysis",
+        "Comportamiento de fases • Presión de burbuja • Factores volumétricos",
+        "Phase behaviour • Bubble point pressure • Formation volume factors"
+      ],
+      [
+        "Pronóstico de producción",
+        "Production Forecasting",
+        "Historial de caudales • Curvas de declinación • Escenarios de producción",
+        "Rate history • Decline curves • Production scenarios"
+      ],
+      [
+        "Caracterización dinámica de yacimientos",
+        "Dynamic Reservoir Characterization",
+        "Evolución de presión • Conectividad entre pozos • Mecanismos de empuje",
+        "Pressure trends • Interwell connectivity • Drive mechanisms"
+      ]
+    ]
+  },
+  {
+    "label": [
+      "Infraestructura",
+      "Infrastructure"
+    ],
+    "items": [
+      [
+        "Análisis integral de la infraestructura de superficie",
+        "Integrated Surface Infrastructure Analysis",
+        "Flujo desde los pozos • Capacidad de separación • Restricciones de transporte",
+        "Flow from wells • Separation capacity • Transport constraints"
+      ],
+      [
+        "Simulación de redes",
+        "Network Simulation",
+        "Topología de la red • Balance de caudales • Perfiles de presión",
+        "Network topology • Flow balance • Pressure profiles"
+      ],
+      [
+        "Optimización de la infraestructura",
+        "Infrastructure Optimization",
+        "Cuellos de botella • Uso de la capacidad instalada • Alternativas de expansión",
+        "Bottlenecks • Capacity utilization • Expansion options"
+      ],
+      [
+        "Operaciones de las instalaciones de superficie",
+        "Surface Facility Operations",
+        "Recolección • Separación de fases • Monitoreo de variables operativas",
+        "Gathering • Phase separation • Operating variable monitoring"
+      ]
+    ]
+  },
+  {
+    "label": [
+      "Seguridad, higiene y ambiente",
+      "Health, safety and environment"
+    ],
+    "items": [
+      [
+        "Seguridad, higiene y ambiente",
+        "Health, Safety and Environment",
+        "Peligros laborales • Exposición ocupacional • Prevención de impactos ambientales",
+        "Workplace hazards • Occupational exposure • Environmental impact prevention"
+      ],
+      [
+        "Mecanismos de seguridad durante la perforación de pozos petroleros",
+        "Safety Systems in Oil Well Drilling",
+        "Riesgos de perforación • Barreras de pozo • Funciones de los equipos de protección",
+        "Drilling hazards • Well barriers • Protective equipment functions"
+      ],
+      [
+        "Gestión de calidad y ambiente",
+        "Quality and Environmental Management",
+        "Control documental • Indicadores ambientales • Auditorías y acciones correctivas",
+        "Document control • Environmental indicators • Audits and corrective actions"
+      ]
+    ]
+  },
+  {
+    "label": [
+      "Análisis de proyectos",
+      "Project analysis"
+    ],
+    "items": [
+      [
+        "Análisis económico y rentabilidad de proyectos",
+        "Project Economics and Profitability",
+        "Flujos de caja • Valor presente neto y tasa interna de retorno • Sensibilidad al precio",
+        "Cash flows • Net present value and internal rate of return • Price sensitivity"
+      ],
+      [
+        "Análisis de proyectos de exploración y explotación",
+        "Exploration and Production Project Analysis",
+        "Riesgo exploratorio • Escenarios de desarrollo • Comparación de inversiones",
+        "Exploration risk • Development scenarios • Investment comparisons"
+      ]
+    ]
+  }
+];
+const normalize=(x:string)=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 export default function CourseCatalog({ en, slug }: Props) {
   const t = (es: string, english: string) => local(es,english,en);
+  const [query,setQuery]=useState("");
+  const [area,setArea]=useState("");
+  const lang=en?1:0;
+  const results=groups.map(g=>({...g,items:g.items.filter(row=>(!area||area===g.label[0])&&normalize([...g.label,...row].join(" ")).includes(normalize(query.trim())))})).filter(g=>g.items.length);
+  const count=results.reduce((n,g)=>n+g.items.length,0);
   if (slug) {
     const course = publishedCourses.find(c=>c.slug===slug && c.status!=="closed");
     return course ? <CourseDetails en={en} course={course}/> : <div className="mt-12 rounded-xl border p-6"><h2 className="text-xl font-bold">{t("Curso no disponible","Course unavailable")}</h2><p className="mt-2 text-slate-600">{t("No tenemos información publicada para este curso.", "We don't have published information for this course.")}</p><Link to={en?"/en/courses":"/cursos"} className="mt-4 inline-block text-orange-700 underline">{t("Ver catálogo","View catalog")}</Link></div>;
   }
-  return <section className="mt-12" aria-labelledby="courses-heading">
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-sm font-bold uppercase tracking-widest text-orange-700">{t("Cursos en vivo", "Live courses")}</p><h2 id="courses-heading" className="mt-2 text-3xl font-bold">{t("Catálogo de formación profesional", "Professional training catalog")}</h2></div></div>
-    {publishedCourses.length ? <div className="mt-8 grid gap-5 md:grid-cols-2">{publishedCourses.filter(c=>c.status!=="closed").map(course=><article key={course.slug} className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-[#FFF9ED] shadow-sm transition-shadow hover:shadow-lg">{courseImages[course.slug] && <a href={course.externalUrl || coursePath(course,en)} aria-label={en?course.title.en:course.title.es} className="block overflow-hidden"><img src={courseImages[course.slug]} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"/></a>}<div className="flex flex-1 flex-col p-6"><p className="text-sm font-bold uppercase tracking-wider text-orange-700">{t("Online en vivo","Live online")}</p><h3 className="mt-3 text-xl font-bold">{en?course.title.en:course.title.es}</h3><p className="mt-3 flex-1 text-slate-600">{en?course.summary.en:course.summary.es}</p>{course.externalUrl ? <a href={course.externalUrl} className="mt-6 inline-flex items-center gap-2 font-semibold text-orange-800">{t("Ver programa completo","View full program")}<ArrowRight size={18}/></a> : <Link to={coursePath(course,en)} className="mt-6 inline-flex items-center gap-2 font-semibold text-orange-800">{t("Ver temario","View syllabus")}<ArrowRight size={18}/></Link>}</div></article>)}</div> : <div className="mt-8 rounded-xl border border-orange-200 bg-[#FFF0D3] p-7"><h3 className="text-xl font-bold text-slate-900">{t("Consulta nuestra oferta de capacitación", "Ask about our training programs")}</h3><p className="mt-3 max-w-2xl text-slate-700">{t("Estamos preparando el catálogo de cursos y sus temarios. Podemos compartir información sobre formación en petróleo y gas y futuras sesiones en vivo.", "We are preparing the course catalog and syllabuses. Contact us about oil and gas training and future live sessions.")}</p><a href={emailLink("BFE - Interés en cursos profesionales")} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#F97849] to-[#FF9B54] px-5 py-3 font-semibold text-[#202A38] hover:brightness-95"><Mail size={18}/>{t("Solicitar información", "Request information")}</a></div>}
-    <div className="mt-8 rounded-xl bg-[#FFE1B8] p-6"><h3 className="text-xl font-bold">{t("Cómo funcionan nuestros cursos", "How our courses work")}</h3><ol className="mt-4 grid gap-4 md:grid-cols-3"><li><strong>01. {t("Explora", "Explore")}</strong><p className="mt-2 text-sm text-slate-600">{t("Conoce el temario y las características de cada curso.", "Review the course syllabus and details.")}</p></li><li><strong>02. {t("Consulta", "Inquire")}</strong><p className="mt-2 text-sm text-slate-600">{t("Envía un correo indicando el curso de tu interés.", "Send an email identifying the course you are interested in.")}</p></li><li><strong>03. {t("Coordina", "Coordinate")}</strong><p className="mt-2 text-sm text-slate-600">{t("Confirma disponibilidad, fechas y condiciones directamente con BFE.", "Confirm availability, dates and enrollment details directly with BFE.")}</p></li></ol></div>
-  </section>;
+
+ return <section className="mt-10" aria-label={t("Catálogo","Catalog")}>
+ <div className="rounded-2xl bg-[#202A38] p-6 text-white md:p-8">
+ <p className="text-xs font-bold uppercase tracking-widest text-[#FF985A]">BFE / {t("Petróleo y gas","Oil and gas")}</p>
+ <h2 className="my-3 text-3xl font-bold">{t("Catálogo de cursos","Course catalog")}</h2>
+ <div className="grid gap-3 text-[#202A38] md:grid-cols-2">
+ <input type="search" className="min-w-0 rounded-lg bg-white p-3" aria-label={t("Buscar","Search")} placeholder={t("Buscar por curso o tema","Search by course or topic")} value={query} onChange={e=>setQuery(e.target.value)}/>
+ <select className="min-w-0 rounded-lg bg-white p-3" aria-label={t("Área","Area")} value={area} onChange={e=>setArea(e.target.value)}><option value="">{t("Todas las áreas","All areas")}</option>{groups.map(g=><option key={g.label[0]} value={g.label[0]}>{g.label[lang]}</option>)}</select></div>
+ <div className="mt-4 flex justify-between text-sm"><span aria-live="polite">{count} {t("de 27 cursos","of 27 courses")}</span>{(query||area)&&<button className="underline" onClick={()=>{setQuery("");setArea("")}}>{t("Ver todos","Show all")}</button>}</div></div>
+ {results.map(g=><section key={g.label[0]} className="mt-9">
+ <h3 className="mb-4 border-l-4 border-[#FF985A] pl-3 text-xl font-bold">{g.label[lang]}</h3>
+ <div className="grid items-start gap-4 md:grid-cols-2">{g.items.map(row=><article key={row[0]} className="overflow-hidden rounded-xl border border-orange-200 bg-[#FFF9ED] shadow-sm">
+ {g.label[0]==="Destacados"&&<img className="h-40 w-full object-cover" alt="" src={row[0].startsWith("IA ")?"/artificial-intelligence.jpg":"/technical-english.jpg"}/>}
+ <details className="group p-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{row[lang]}<span aria-hidden="true" className="text-2xl text-orange-800 group-open:rotate-45">+</span></summary>
+ <ul className="my-4 list-disc space-y-2 pl-5 text-sm text-slate-700">{row[2+lang].split(" • ").map(topic=><li key={topic}>{topic}</li>)}</ul>
+ <div className="flex flex-wrap gap-4 text-sm font-bold text-orange-900">{row[0].startsWith("Inglés")&&<a className="underline" href={publishedCourses[0].externalUrl||coursePath(publishedCourses[0],en)}>{t("Temario completo","Full syllabus")}</a>}
+ <a href={emailLink("BFE - "+row[lang])}>{t("Consultar fechas y precios","Ask about dates and fees")} ↗</a></div></details></article>)}</div></section>)}
+ </section>;
 }
