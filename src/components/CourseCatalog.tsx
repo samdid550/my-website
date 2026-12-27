@@ -6,7 +6,6 @@ import { publishedCourses, type BfeCourse } from "@/data/courses";
 interface Props { en: boolean; slug?: string; }
 
 const local = (es: string, en: string, english: boolean) => english ? en : es;
-const coursePath = (course: BfeCourse, en: boolean) => (en ? "/en/courses/" : "/cursos/") + course.slug;
 const emailLink = (subject: string) => "mailto:info@bf-education.com?subject=" + encodeURIComponent(subject);
 
 function CourseDetails({ course, en }: { course: BfeCourse; en: boolean }) {
@@ -22,10 +21,10 @@ function CourseDetails({ course, en }: { course: BfeCourse; en: boolean }) {
       {course.schedule && <span className="inline-flex items-center gap-2"><CalendarDays size={17}/>{en ? course.schedule.en : course.schedule.es}</span>}
       {course.instructor && <span className="inline-flex items-center gap-2"><UserRound size={17}/>{en ? course.instructor.en : course.instructor.es}</span>}
     </div>
-    {course.slug === "ingles-tecnico-petroleo" && <div className="mt-6 rounded-xl bg-[#FFF0D3] p-5 text-slate-800"><p className="font-semibold">{t("Certificado de finalización · 3 módulos · 9 unidades","Completion certificate · 3 modules · 9 units")}</p><a className="mt-4 inline-flex rounded-lg bg-gradient-to-r from-[#F97849] to-[#FF9B54] px-5 py-3 font-semibold text-[#202A38] hover:brightness-95" href={emailLink("Inscripción Curso Inglés Técnico")}>{t("Solicitar información e inscripción","Request enrollment information")}</a></div>}
+    {course.slug === "ingles-tecnico-petroleo" && <div className="mt-6 rounded-xl bg-[#FFF0D3] p-5 text-slate-800"><p className="font-semibold">{t("Certificado de finalización · 3 módulos · 9 unidades","Completion certificate · 3 modules · 9 units")}</p></div>}
     {course.learningOutcomes && course.learningOutcomes.length > 0 && <section className="mt-10"><h3 className="text-xl font-bold">{t("Qué aprenderás", "What you will learn")}</h3><ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">{course.learningOutcomes.map((outcome, index)=><li key={index}>{en ? outcome.en : outcome.es}</li>)}</ul></section>}
     <section className="mt-10"><h3 className="flex items-center gap-2 text-2xl font-bold"><BookOpen size={22}/>{t("Temario", "Syllabus")}</h3>
-      {course.slug === "ingles-tecnico-petroleo" ? <div className="mt-6 space-y-8">{[["Fundamentos","Foundations"],["Operación y seguridad","Operations and safety"],["Procesos y análisis","Processes and analysis"]].map((names,m)=><section key={m} className="rounded-xl border border-slate-200 overflow-hidden"><h4 className="bg-[#202A38] p-4 font-semibold text-white">{t("Módulo","Module")} {m+1} · {names[en?1:0]}</h4>{course.syllabus.slice(m*3,m*3+3).map((unit,i)=><details key={i} className="group border-b border-slate-200 last:border-0"><summary className="cursor-pointer p-5 font-semibold hover:bg-[#FFF0D3]">{m*3+i+1}. {en?unit.title.en:unit.title.es}</summary><div className="px-5 pb-5 grid gap-4 sm:grid-cols-2">{(en?["Grammar","Vocabulary","Functional language","Technical language"]:["Gramática","Vocabulario","Lenguaje funcional","Lenguaje técnico"]).map(category=><div key={category}><h5 className="font-semibold text-orange-800">{category}</h5><ul className="mt-2 list-disc pl-5 space-y-1 text-sm text-slate-700">{unit.topics.map(topic=>en?topic.en:topic.es).filter(topic=>topic.startsWith(category+": ")).map((topic,j)=><li key={j}>{topic.slice(category.length+2)}</li>)}</ul></div>)}</div></details>)}</section>)}</div> : <div className="mt-4 space-y-4">{course.syllabus.map((unit,index)=><details key={index} className="rounded-lg border p-5"><summary className="cursor-pointer font-semibold">{en?unit.title.en:unit.title.es}</summary><ul className="mt-3 list-disc pl-5">{unit.topics.map((topic,i)=><li key={i}>{en?topic.en:topic.es}</li>)}</ul></details>)}</div>}
+      {course.slug === "ingles-tecnico-petroleo" ? <div className="mt-6 space-y-8">{[["Fundamentos","Foundations"],["Operación y seguridad","Operations and safety"],["Procesos y análisis","Processes and analysis"]].map((names,m)=><section key={m} className="rounded-xl border border-slate-200 overflow-hidden"><h4 className="bg-[#202A38] p-4 font-semibold text-white">{t("Módulo","Module")} {m+1} · {names[en?1:0]}</h4>{course.syllabus.slice(m*3,m*3+3).map((unit,i)=><details key={i} className="group border-b border-slate-200 last:border-0"><summary className="cursor-pointer p-5 font-semibold hover:bg-[#FFF0D3]">{m*3+i+1}. {en?unit.title.en:unit.title.es}</summary><div className="px-5 pb-5 grid gap-4 sm:grid-cols-2">{(en?["Grammar","Vocabulary","Functional language","Technical language"]:["Gramática","Vocabulario","Lenguaje funcional","Lenguaje técnico"]).map(category=><div key={category}><h5 className="font-semibold text-orange-800">{category}</h5><ul className="mt-2 list-disc pl-5 space-y-1 text-sm text-slate-700">{unit.topics.map(topic=>en?topic.en:topic.es).filter(topic=>topic.startsWith(category+": ")).map((topic,j)=><li key={j}>{topic.slice(category.length+2)}</li>)}</ul></div>)}</div></details>)}</section>)}</div> : <div className="mt-6 space-y-8">{course.syllabus.map((unit,index)=><details open key={index} className="overflow-hidden rounded-xl border border-slate-200"><summary className="cursor-pointer bg-[#202A38] p-4 font-semibold text-white">{en?unit.title.en:unit.title.es}</summary><ul className="m-5 space-y-2 list-disc pl-5">{unit.topics.map((topic,i)=><li key={i}>{en?topic.en:topic.es}</li>)}</ul></details>)}</div>}
     </section>
     {course.audience && <section className="mt-8"><h3 className="font-semibold">{t("Dirigido a", "Audience")}</h3><p className="mt-2 text-slate-600">{en ? course.audience.en : course.audience.es}</p></section>}
     {course.prerequisites && <section className="mt-6"><h3 className="font-semibold">{t("Requisitos previos", "Prerequisites")}</h3><p className="mt-2 text-slate-600">{en ? course.prerequisites.en : course.prerequisites.es}</p></section>}
@@ -257,6 +256,16 @@ const groups = [
   }
 ];
 const normalize=(x:string)=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const slugFor=(row:string[])=>row[0].startsWith("Inglés")?"ingles-tecnico-petroleo":normalize(row[0]).replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
+const catalog:BfeCourse[]=groups.flatMap(group=>group.items.map((row):BfeCourse=>{
+  const slug=slugFor(row);
+  const full=publishedCourses.find(c=>c.slug===slug);
+  if(full) return full;
+  const topics=row[2].split(" • ").map((es,i)=>({es,en:row[3].split(" • ")[i]}));
+  return {slug,title:{es:row[0],en:row[1]},category:"oil-gas",status:"inquiry-only",delivery:"live-online",
+    summary:{es:group.label[0],en:group.label[1]},
+    syllabus:[{title:{es:"Contenido del curso",en:"Course outline"},topics}]};
+}));
 export default function CourseCatalog({ en, slug }: Props) {
   const t = (es: string, english: string) => local(es,english,en);
   const [query,setQuery]=useState("");
@@ -265,7 +274,7 @@ export default function CourseCatalog({ en, slug }: Props) {
   const results=groups.map(g=>({...g,items:g.items.filter(row=>(!area||area===g.label[0])&&normalize([...g.label,...row].join(" ")).includes(normalize(query.trim())))})).filter(g=>g.items.length);
   const count=results.reduce((n,g)=>n+g.items.length,0);
   if (slug) {
-    const course = publishedCourses.find(c=>c.slug===slug && c.status!=="closed");
+    const course = catalog.find(c=>c.slug===slug && c.status!=="closed");
     return course ? <CourseDetails en={en} course={course}/> : <div className="mt-12 rounded-xl border p-6"><h2 className="text-xl font-bold">{t("Curso no disponible","Course unavailable")}</h2><p className="mt-2 text-slate-600">{t("No tenemos información publicada para este curso.", "We don't have published information for this course.")}</p><Link to={en?"/en/courses":"/cursos"} className="mt-4 inline-block text-orange-700 underline">{t("Ver catálogo","View catalog")}</Link></div>;
   }
 
@@ -283,7 +292,7 @@ export default function CourseCatalog({ en, slug }: Props) {
  {g.label[0]==="Destacados"&&<img className="h-40 w-full object-cover" alt="" src={row[0].startsWith("IA ")?"/artificial-intelligence.jpg":"/technical-english.jpg"}/>}
  <details className="group p-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{row[lang]}<span aria-hidden="true" className="text-2xl text-orange-800 group-open:rotate-45">+</span></summary>
  <ul className="my-4 list-disc space-y-2 pl-5 text-sm text-slate-700">{row[2+lang].split(" • ").map(topic=><li key={topic}>{topic}</li>)}</ul>
- <div className="flex flex-wrap gap-4 text-sm font-bold text-orange-900">{row[0].startsWith("Inglés")&&<a className="underline" href={publishedCourses[0].externalUrl||coursePath(publishedCourses[0],en)}>{t("Temario completo","Full syllabus")}</a>}
+ <div className="flex flex-wrap gap-4 text-sm font-bold text-orange-900"><Link className="underline" to={(en?"/en/courses/":"/cursos/")+slugFor(row)}>{t("Ver curso","View course")}</Link>
  <a href={emailLink("BFE - "+row[lang])}>{t("Consultar fechas y precios","Ask about dates and fees")} ↗</a></div></details></article>)}</div></section>)}
  </section>;
 }
