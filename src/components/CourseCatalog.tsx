@@ -266,6 +266,53 @@ const catalog:BfeCourse[]=groups.flatMap(group=>group.items.map((row):BfeCourse=
     summary:{es:group.label[0],en:group.label[1]},
     syllabus:[{title:{es:"Contenido del curso",en:"Course outline"},topics}]};
 }));
+// Pexels photo IDs keyed by the shared Spanish and English route.
+const photos: Record<string, number> = {
+  "fluidos-de-perforacion-nivel-basico": 8326474,
+  "perforacion-y-terminacion-de-pozos": 3207536,
+  "reparacion-mayor-y-menor-de-pozos": 2995864,
+  "diseno-de-pozos-vcdse": 3932298,
+  "estimulacion-de-pozos": 36261448,
+  "perforacion-horizontal": 16952913,
+  "analisis-e-interpretacion-sismica-3d": 11110872,
+  "registros-geofisicos-e-interpretacion-del-modelo-petrofisico": 7947635,
+  "geologia-de-superficie-y-de-subsuelo": 35390816,
+  "analisis-de-nucleos-y-muestras-de-pared": 5909436,
+  "analisis-del-modelo-estatico-integrado": 7634201,
+  "analisis-nodal": 36824351,
+  "analisis-de-pruebas-de-presion": 1334643,
+  "analisis-pvt": 8850988,
+  "pronostico-de-produccion": 7567486,
+  "caracterizacion-dinamica-de-yacimientos": 16133914,
+  "analisis-integral-de-la-infraestructura-de-superficie": 15970032,
+  "simulacion-de-redes": 36996433,
+  "optimizacion-de-la-infraestructura": 6285154,
+  "operaciones-de-las-instalaciones-de-superficie": 23369348,
+  "seguridad-higiene-y-ambiente": 8482558,
+  "mecanismos-de-seguridad-durante-la-perforacion-de-pozos-petroleros": 8486933,
+  "gestion-de-calidad-y-ambiente": 35383622,
+  "analisis-economico-y-rentabilidad-de-proyectos": 36950598,
+  "analisis-de-proyectos-de-exploracion-y-explotacion": 20259607
+};
+
+function CoursePhoto({row}: {row:string[]}) {
+  const id = photos[slugFor(row)];
+  const url = (w:number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${Math.round(w*0.56)}`;
+  return <div className="overflow-hidden bg-[#202A38]">
+    <img alt="" loading={id ? "lazy" : "eager"} decoding="async"
+      className={"w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 " + (id ? "aspect-video" : "aspect-[2/1]")}
+      src={id ? url(640) : row[0].startsWith("IA ") ? "/artificial-intelligence.jpg" : "/technical-english.jpg"}
+      srcSet={id ? [400,640,960].map(w=>url(w)+" "+w+"w").join(", ") : undefined}
+      sizes="(min-width:1024px) 315px, (min-width:768px) 46vw, 94vw"
+      onError={({currentTarget:img})=>{
+        if(img.getAttribute("src")==="/oil-gas.jpg") return;
+        img.removeAttribute("srcset");
+        img.src="/oil-gas.jpg";
+      }}
+    />
+  </div>;
+}
+
 export default function CourseCatalog({ en, slug }: Props) {
   const t = (es: string, english: string) => local(es,english,en);
   const [query,setQuery]=useState("");
@@ -288,8 +335,8 @@ export default function CourseCatalog({ en, slug }: Props) {
  <div className="mt-4 flex justify-between text-sm"><span aria-live="polite">{count} {t("de 27 cursos","of 27 courses")}</span>{(query||area)&&<button className="underline" onClick={()=>{setQuery("");setArea("")}}>{t("Ver todos","Show all")}</button>}</div></div>
  {results.map(g=><section key={g.label[0]} className="mt-9">
  <h3 className="mb-4 border-l-4 border-[#FF985A] pl-3 text-xl font-bold">{g.label[lang]}</h3>
- <div className="grid items-start gap-4 md:grid-cols-2">{g.items.map(row=><article key={row[0]} className="overflow-hidden rounded-xl border border-orange-200 bg-[#FFF9ED] shadow-sm">
- {g.label[0]==="Destacados"&&<img className="h-40 w-full object-cover" alt="" src={row[0].startsWith("IA ")?"/artificial-intelligence.jpg":"/technical-english.jpg"}/>}
+ <div className={"grid items-start gap-4 md:grid-cols-2 "+(g.label[0]==="Destacados"?"":"lg:grid-cols-3")}>{g.items.map(row=><article key={row[0]} className="group overflow-hidden rounded-xl border border-orange-200 bg-[#FFF9ED] shadow-sm">
+ <CoursePhoto row={row}/>
  <details className="group p-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{row[lang]}<span aria-hidden="true" className="text-2xl text-orange-800 group-open:rotate-45">+</span></summary>
  <ul className="my-4 list-disc space-y-2 pl-5 text-sm text-slate-700">{row[2+lang].split(" • ").map(topic=><li key={topic}>{topic}</li>)}</ul>
  <div className="flex flex-wrap gap-4 text-sm font-bold text-orange-900"><Link className="underline" to={(en?"/en/courses/":"/cursos/")+slugFor(row)}>{t("Ver curso","View course")}</Link>
